@@ -5,3 +5,8 @@ __pycache__/
 # Sprint 5 - pesos do modelo e resultados gerados pelos scripts
 *.pth
 relatório/Sprint 5/resultados/
+
+# Sprint 6 - pesos do GPT-2, dados baixados e resultados gerados pelos scripts
+*.safetensors
+data/sprint6/
+relatório/Sprint 6/resultados/

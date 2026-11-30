@@ -3,7 +3,7 @@
 ![Python](https://img.shields.io/badge/Python-3.10+-3776AB?logo=python&logoColor=white)
 ![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?logo=pytorch&logoColor=white)
 ![Jupyter](https://img.shields.io/badge/Jupyter-F37626?logo=jupyter&logoColor=white)
-![Status](https://img.shields.io/badge/status-em%20andamento-yellow)
+![Status](https://img.shields.io/badge/status-concluído-brightgreen)
 
 **Disciplina:** Inteligência Artificial e Sistemas Inteligentes
 
@@ -23,6 +23,26 @@ Projeto semestral com foco na compreensão, implementação e treinamento de um 
 - **Pré-treinamento:** avaliação com cross-entropy e perplexidade, laço de treino com AdamW e experimentos com número de épocas, taxa de aprendizado e dropout.
 - **Geração de texto:** estratégias greedy, temperatura e top-k.
 - **Pesos:** salvamento e carregamento de checkpoints e uso dos pesos pré-treinados do GPT-2 da OpenAI (extra).
+- **Fine-tuning para classificação:** GPT-2 pré-treinado adaptado para classificar mensagens como spam ou não spam, com camadas congeladas, nova cabeça de classificação e avaliação por acurácia, precisão, revocação e F1.
+- **Fine-tuning para seguir instruções:** GPT-2 ajustado com 1.100 pares de instrução e resposta (formato Alpaca), com avaliação das respostas geradas.
+
+---
+
+## 🔗 Pipeline integrado
+
+Cada Sprint reaproveita os componentes das anteriores. Os scripts de cada Sprint rodam sozinhos, como os capítulos do livro, e o notebook final **`notebooks/Sprint6.ipynb` executa o pipeline completo**, do texto ao fine-tuning:
+
+| Etapa | Componente | Implementado na | Arquivos |
+|---|---|---|---|
+| Texto → tokens → Token IDs | Tokenização BPE (`tiktoken`), vocabulário | Sprint 2 | `src/Sprint 2/3,1.py` a `3,3.py` |
+| Sequências de treino | `GPTDatasetV1` e `create_dataloader_v1` | Sprint 2 | `src/Sprint 2/3,3.py`, `3,6.py` |
+| Embeddings | Embeddings de token e de posição | Sprint 2 | `src/Sprint 2/3,4.py`, `3,5.py` |
+| Atenção | Autoatenção, atenção causal e `MultiHeadAttention` | Sprint 3 | `src/Sprint 3/3,1.py` a `3,4.py` |
+| Transformer | `LayerNorm`, `GELU`, `FeedForward`, conexões residuais e `TransformerBlock` | Sprint 4 | `src/Sprint 4/4,1.py` |
+| Modelo GPT e geração | `GPTModel` e geração autorregressiva | Sprint 4 | `src/Sprint 4/4,2.py`, `4,3.py` |
+| Pré-treinamento | Cross-entropy, perplexidade, AdamW, temperatura e top-k, checkpoints | Sprint 5 | `src/Sprint 5/5,1.py` a `5,5.py` |
+| Pesos pré-treinados | Associação dos pesos do GPT-2 ao `GPTModel` | Sprint 6 | `src/Sprint 6/6,1.py` |
+| Fine-tuning | Classificação de spam e ajuste para seguir instruções | Sprint 6 | `src/Sprint 6/6,2.py` a `7,3.py` |
 
 ---
 
@@ -32,9 +52,9 @@ Projeto semestral com foco na compreensão, implementação e treinamento de um 
 |---|---|
 | `/src` | Código-fonte das implementações, separado por Sprint |
 | `/notebooks` | Jupyter Notebooks com o conteúdo de cada Sprint em sequência |
-| `/relatório` | Relatórios em PDF de experimentação e análise de cada Sprint |
-| `/glossario` | Termos técnicos e resumos teóricos dos capítulos estudados |
-| `/data` | Texto usado no treinamento |
+| `/relatório` | Relatórios em PDF de experimentação e análise de cada Sprint e o **relatório técnico final** |
+| `/glossario` | Glossário de cada capítulo e o **glossário consolidado** (`glossario_consolidado.md`, 181 termos dos Capítulos 1 a 7) |
+| `/data` | Texto usado no treinamento (os dados da Sprint 6 são baixados em `data/sprint6/` ao rodar) |
 
 ---
 
@@ -47,6 +67,8 @@ Projeto semestral com foco na compreensão, implementação e treinamento de um 
 | **3** | Mecanismos de atenção: autoatenção, atenção causal e multi-head attention. Glossário do Capítulo 3 |
 | **4** | Arquitetura GPT completa, geração autorregressiva e experimentação de hiperparâmetros. Glossário do Capítulo 4 |
 | **5** | Pré-treinamento: cross-entropy, perplexidade, AdamW, estratégias de geração, checkpoints e pesos do GPT-2 da OpenAI. Glossário do Capítulo 5 |
+| **6** | Fine-tuning: carregamento dos pesos do GPT-2, classificação de spam e ajuste para seguir instruções. Glossários dos Capítulos 6 e 7 |
+| **Final** | Repositório consolidado, glossário consolidado e relatório técnico final (`relatório/Relatorio_Tecnico_Final.pdf`) |
 
 ---
 
@@ -114,9 +136,32 @@ Para reproduzir o modelo treinado, basta rodar o `5,2.py`. A semente (`torch.man
 
 ---
 
+## ▶️ Executando a Sprint 6
+
+Rode na raiz do repositório, com o ambiente virtual ativado. Os dados (SMS Spam Collection e as instruções do livro) e os pesos do GPT-2 são baixados automaticamente na primeira execução.
+
+```bash
+python "src/Sprint 6/6,1.py"            # pesos pré-treinados: associação dos tensores e comparação com pesos aleatórios
+python "src/Sprint 6/6,2.py"            # dados de spam: balanceamento, divisão 70/10/20 e lotes
+python "src/Sprint 6/6,3.py"            # fine-tuning para classificação (salva review_classifier.pth)
+python "src/Sprint 6/6,4.py"            # avaliação: acurácia, precisão, revocação, F1 e matriz de confusão
+python "src/Sprint 6/7,1.py"            # dados de instruções: formato Alpaca, divisão 85/10/5 e lotes
+python "src/Sprint 6/7,2.py"            # fine-tuning para seguir instruções e respostas do conjunto de teste
+python "src/Sprint 6/7,3.py"            # avaliação das respostas (F1, ROUGE-L e, se instalado, Llama 3 via Ollama)
+python "src/Sprint 6/Experimentos.py"   # experimentos de classificação do repositório do livro
+```
+
+A ordem importa: o `6,4.py` usa o modelo salvo pelo `6,3.py`, e o `7,3.py` usa as respostas salvas pelo `7,2.py`. O `Experimentos.py` pula os experimentos que já terminaram.
+
+Pacotes extras desta Sprint: `pandas` (leitura da base de spam) e `safetensors` (pesos oficiais do GPT-2). A avaliação por LLM é opcional e exige o [Ollama](https://ollama.com) com `ollama pull llama3`.
+
+Os resultados ficam em `relatório/Sprint 6/resultados/` e, como na Sprint 5, essa pasta, os dados baixados e os arquivos de pesos (`.pth` e `.safetensors`) não são versionados.
+
+---
+
 ## 🛠️ Tecnologias
 
-Python · PyTorch · tiktoken · NumPy · Matplotlib · Jupyter Notebook
+Python · PyTorch · tiktoken · NumPy · pandas · safetensors · Matplotlib · Jupyter Notebook
 
 ## 📚 Referência
 

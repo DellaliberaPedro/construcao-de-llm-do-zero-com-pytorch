@@ -3,3 +3,5 @@ numpy
 jupyter
 tiktoken
 matplotlib
+pandas
+safetensors
