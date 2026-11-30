@@ -68,7 +68,7 @@ Cada Sprint reaproveita os componentes das anteriores. Os scripts de cada Sprint
 | **4** | Arquitetura GPT completa, geração autorregressiva e experimentação de hiperparâmetros. Glossário do Capítulo 4 |
 | **5** | Pré-treinamento: cross-entropy, perplexidade, AdamW, estratégias de geração, checkpoints e pesos do GPT-2 da OpenAI. Glossário do Capítulo 5 |
 | **6** | Fine-tuning: carregamento dos pesos do GPT-2, classificação de spam e ajuste para seguir instruções. Glossários dos Capítulos 6 e 7 |
-| **Final** | Repositório consolidado, glossário consolidado e relatório técnico final (`relatório/Relatorio_Tecnico_Final.pdf`) |
+| **Final** | Repositório consolidado, glossário consolidado e relatório técnico final (`relatório/Relatório Final/Relatorio_Tecnico_Final.pdf`) |
 
 ---
 
