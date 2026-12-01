@@ -24,7 +24,7 @@ Projeto semestral com foco na compreensão, implementação e treinamento de um 
 - **Geração de texto:** estratégias greedy, temperatura e top-k.
 - **Pesos:** salvamento e carregamento de checkpoints e uso dos pesos pré-treinados do GPT-2 da OpenAI (extra).
 - **Fine-tuning para classificação:** GPT-2 pré-treinado adaptado para classificar mensagens como spam ou não spam, com camadas congeladas, nova cabeça de classificação e avaliação por acurácia, precisão, revocação e F1.
-- **Fine-tuning para seguir instruções:** GPT-2 ajustado com 1.100 pares de instrução e resposta (formato Alpaca), com avaliação das respostas geradas.
+- **Fine-tuning para seguir instruções:** GPT-2 ajustado com 1.100 pares de instrução e resposta no formato Alpaca (935 de treino, 110 de teste e 55 de validação), com avaliação das respostas geradas.
 
 ---
 
@@ -55,6 +55,7 @@ Cada Sprint reaproveita os componentes das anteriores. Os scripts de cada Sprint
 | `/relatório` | Relatórios em PDF de experimentação e análise de cada Sprint e o **relatório técnico final** |
 | `/glossario` | Glossário de cada capítulo e o **glossário consolidado** (`glossario_consolidado.md`, 181 termos dos Capítulos 1 a 7) |
 | `/data` | Texto usado no treinamento (os dados da Sprint 6 são baixados em `data/sprint6/` ao rodar) |
+| `/extra` | Material além do enunciado: interface de chat para o modelo ajustado e 25 testes automatizados |
 
 ---
 
@@ -159,9 +160,36 @@ Os resultados ficam em `relatório/Sprint 6/resultados/` e, como na Sprint 5, es
 
 ---
 
+## ✨ Extras
+
+Material feito **além do que o enunciado pede**, na pasta `extra/`. Nada aqui altera o código, os resultados ou os relatórios das sprints: os scripts apenas **importam** as funções de `src/`. Detalhes em [`extra/README.md`](extra/README.md).
+
+### Chat com o modelo
+
+Interface de chat para conversar com o GPT-2 ajustado para seguir instruções (Capítulo 7). O livro usa a biblioteca Chainlit, que ainda não suporta o Python 3.14, então a nossa versão usa apenas a biblioteca padrão do Python (`http.server`) e não exige instalação nenhuma.
+
+```bash
+python "src/Sprint 6/7,2.py"          # gera o modelo ajustado (rodar uma vez)
+python extra/chat/app_web.py          # abre em http://localhost:8000
+python extra/chat/chat_terminal.py    # versão em terminal
+```
+
+O modelo responde bem a instruções simples em inglês (antônimos, voz ativa/passiva, reescrever frases) e erra perguntas de conhecimento com frases bem formadas, como discutido na análise da Sprint 6. Cada mensagem é independente: o modelo não lembra da conversa, porque foi treinado com pares isolados de instrução e resposta.
+
+### Testes automatizados
+
+25 testes com `pytest` que conferem os componentes dos Capítulos 2 a 7 contra os números publicados no livro: contagem de parâmetros do GPT-2 124M e efeito do weight tying, máscara causal, perda inicial próxima de `ln(50.257)` e parâmetros liberados no fine-tuning, entre outros. Rodam em CPU em poucos segundos e não baixam os pesos do GPT-2.
+
+```bash
+python -m pip install -r extra/requirements-extra.txt
+python -m pytest extra/testes -v
+```
+
+---
+
 ## 🛠️ Tecnologias
 
-Python · PyTorch · tiktoken · NumPy · pandas · safetensors · Matplotlib · Jupyter Notebook
+Python · PyTorch · tiktoken · NumPy · pandas · safetensors · Matplotlib · Jupyter Notebook · pytest
 
 ## 📚 Referência
 
