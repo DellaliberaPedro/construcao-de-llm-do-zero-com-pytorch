@@ -10,3 +10,6 @@ relatório/Sprint 5/resultados/
 *.safetensors
 data/sprint6/
 relatório/Sprint 6/resultados/
+
+# Extra - cache do pytest
+.pytest_cache/
